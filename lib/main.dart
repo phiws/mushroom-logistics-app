@@ -15,8 +15,16 @@ import 'utils/export_utils.dart';
 import 'utils/notification_service.dart';
 import 'widgets/responsive_layout.dart';
 
-const String supabaseUrl = 'https://YOUR_PROJECT_ID.supabase.co or database';
-const String supabaseKey = 'YOUR_SUPABASE_PUBLISHABLE_KEY';
+const String supabaseUrl = String.fromEnvironment(
+  'SUPABASE_URL',
+  defaultValue: 'https://YOUR_PROJECT_ID.supabase.co',
+);
+
+const String supabaseKey = String.fromEnvironment(
+  'SUPABASE_KEY',
+  defaultValue: 'YOUR_SUPABASE_PUBLISHABLE_KEY',
+);
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDateFormatting('id_ID', null);
